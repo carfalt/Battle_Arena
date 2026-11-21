@@ -1,9 +1,9 @@
 public class Character {
-    String name;
-    int health;
-    int currentHealth;
-    int maxDamage;
-    int minDamage;
+    private String name;
+    private int health;
+    private int currentHealth;
+    private int maxDamage;
+    private int minDamage;
 
     public Character(String name, int health, int currentHealth, int maxDamage, int minDamage) {
         this.name = name;
