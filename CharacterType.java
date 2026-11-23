@@ -1,4 +1,4 @@
-public enum CharacterTyp {
+public enum CharacterType {
     WARRIOR,
     MAGE,
     HEALER
