@@ -1,5 +1,5 @@
 public enum CharacterType {
     WARRIOR,
     MAGE,
-    HEALER
+    ROUGE
 }
