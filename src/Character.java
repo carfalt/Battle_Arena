@@ -1,6 +1,4 @@
-package src;
-
-public abstract class Character implements SpecialAbility {
+public class Character {
     String name;
     int health;
     int currentHealth;
