@@ -101,19 +101,30 @@ public class Character {
             actualDamage =(int) Math.ceil(damage * 0.5);
             defending = false;
         }
-        currentHealth-= actualDamage;
+        currentHealth -= actualDamage;
 
-        if(currentHealth<MIN_HEALTH){
-            currentHealth=MIN_HEALTH;
+        if(currentHealth < MIN_HEALTH){
+            currentHealth = MIN_HEALTH;
         }
     }
 
 
     public boolean isAlive(){
-        return currentHealth>MIN_HEALTH;
+
+        return currentHealth > MIN_HEALTH;
+    }
+
+    public void heal(int amount){
+        if(amount < 0){
+            throw new IllegalArgumentException("Healing amount cannot be negative.");
+        }
+
+        int missingHealth = health - currentHealth;
+        currentHealth += Math.min(amount, missingHealth);
     }
 
     public void activateDefense(){
+
         defending = true;
     }
 
