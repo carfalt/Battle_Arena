@@ -6,6 +6,7 @@ public class Character {
     private int minDamage;
     private static final int MIN_HEALTH = 0;
     private static final int MIN_DAMAGE = 0;
+    private boolean defending = false;
 
     public Character(String name, int health, int currentHealth, int maxDamage, int minDamage) {
         if(name == null || name.isBlank()){
@@ -33,7 +34,9 @@ public class Character {
     }
 
     public void setName(String name) {
-
+        if(name==null || name.isBlank()){
+            throw new IllegalArgumentException("Name cannot be empty.");
+        }
         this.name = name;
     }
 
@@ -70,12 +73,16 @@ public class Character {
     }
 
     public void setMaxDamage(int maxDamage) {
-
+        if(maxDamage < minDamage){
+            throw new IllegalArgumentException("Max damage cannot be lower than min damage.");
+        }
         this.maxDamage = maxDamage;
     }
 
     public int getMinDamage() {
-
+        if(minDamage < MIN_DAMAGE || minDamage > maxDamage){
+            throw new IllegalArgumentException("Invalid minimum damage");
+        }
         return minDamage;
     }
 
@@ -88,7 +95,13 @@ public class Character {
         if(damage<MIN_DAMAGE){
             throw new IllegalArgumentException("Damage cannot be negative");
         }
-        currentHealth-= damage;
+        int actualDamage = damage;
+
+        if(defending){
+            actualDamage =(int) Math.ceil(damage * 0.5);
+            defending = false;
+        }
+        currentHealth-= actualDamage;
 
         if(currentHealth<MIN_HEALTH){
             currentHealth=MIN_HEALTH;
@@ -98,6 +111,10 @@ public class Character {
 
     public boolean isAlive(){
         return currentHealth>MIN_HEALTH;
+    }
+
+    public void activateDefense(){
+        defending = true;
     }
 
     public int attack(Character target){

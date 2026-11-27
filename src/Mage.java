@@ -1,5 +1,5 @@
 public class Mage extends Character{
-    public Mage(String name, int health,int currentHealth, int maxDamage, int minDamage){
-        super(name, health, currentHealth, maxDamage, minDamage);
+    public Mage(String name){
+        super(name,90,90,18,8);
     }
 }
