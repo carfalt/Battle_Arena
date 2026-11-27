@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args){
+    public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
         System.out.println("<BATTLE ARENA>\n");
@@ -12,18 +12,29 @@ public class Main {
             System.out.println("3. Avsluta");
             System.out.println("Välj ett alternativ: ");
 
-            int choice = scanner.nextInt();
-            //Lägg in felhantering
+            if(scanner.hasNextInt()){
+                int choice = scanner.nextInt();
+                scanner.nextLine();
 
-            if(choice == 1) {
-                playMatch(scanner);
+                switch (choice) {
+                    case 1:
+                        playMatch(scanner);
+                        break;
+                    case 2:
+                        showHistory(scanner);
+                        break;
+                    case 3:
+                        System.out.println("Avslutar Battle Arena.");
+                        return;
+
+                        default:
+                            System.out.println("\nOgiltigt val, välj 1, 2 eller 3.\n");
+                            break;
+                }
             }
-            if(choice == 2) {
-                showHistory(scanner);
-            }
-            if(choice == 3) {
-                System.out.println("Battle arena avslutas.");
-                break;
+            else {
+                System.out.println("\nFelaktig inmatning, skriv en siffra.\n");
+                scanner.nextLine();
             }
         }
     }
