@@ -112,6 +112,14 @@ public class GameEngine {
         }
     }
 
+    private String determineWinner(){
+        if (player.isAlive()){
+            return player.getName();
+        }
+        return opponent.getName();
+    }
+
+
     public void startGame(Scanner scanner ){
         System.out.println("\n==== MATCHEN BÖRJAR ====");
         showHealth();
@@ -128,14 +136,9 @@ public class GameEngine {
             }
         }
 
-       String winner;
-        if (player.isAlive()){
-            winner = player.getName();
-            System.out.println(winner + " vinner!");
-        }else{
-            winner = opponent.getName();
-            System.out.println(winner + " vinner!");
-        }
+
+        String winner = determineWinner();
+        System.out.println(winner + " vinner!");
 
         System.out.println("Antal spelade rundor: " + rounds);
 
