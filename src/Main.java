@@ -6,6 +6,8 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         System.out.println("<BATTLE ARENA>\n");
 
+        MatchServer.startServer();
+
         while (true) {
             System.out.println("1. Spela en match");
             System.out.println("2. Match historik");
@@ -86,7 +88,21 @@ public class Main {
 
 
     private static void showHistory(Scanner scanner) {
-        System.out.println("\n<Historik>");
-        //Lägga in kod för historik
+        System.out.println("\n==== Matchhistorik ====");
+
+        try{
+            java.util.List<String> history = HistoryManager.readHistory();
+
+            if(history.isEmpty()){
+                System.out.println("Ingen sparad matchhistorik ännu.");
+                return;
+            }
+            for(int i=0; i < history.size(); i++){
+                System.out.println((i +1)+ ". "+ history.get(i));
+            }
+
+        } catch (RuntimeException e) {
+            System.out.println("Kunde inte läsa matchhistorik. "+ e.getMessage());
+        }
     }
 }

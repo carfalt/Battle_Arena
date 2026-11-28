@@ -5,7 +5,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 
 public class MatchServer {
-        public static final int PORT = 5000;
+        public static final int PORT = 5055;
 
     public static void startServer() {
         Thread serverThread = new Thread(() -> {
@@ -15,7 +15,7 @@ public class MatchServer {
                     new Thread(() -> handle(clientSocket)).start();
                 }
             } catch (IOException e) {
-                System.out.println("Server fel.");
+                System.out.println("Server fel: " + e.getMessage());
             }
         });
         serverThread.setDaemon(true);

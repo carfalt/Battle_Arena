@@ -128,13 +128,23 @@ public class GameEngine {
             }
         }
 
-        System.out.println("\n ==== MATCHEN ÄR SLUT ====");
-
-        if(player.isAlive()){
-            System.out.println(player.getName() + " vinner!");
-        } else{
-            System.out.println(opponent.getName() + " vinner!");
+       String winner;
+        if (player.isAlive()){
+            winner = player.getName();
+            System.out.println(winner + " vinner!");
+        }else{
+            winner = opponent.getName();
+            System.out.println(winner + " vinner!");
         }
+
         System.out.println("Antal spelade rundor: " + rounds);
+
+        String result ="Spelare: " + player.getName()
+                + ", Karaktär: " + player.getClass().getSimpleName()
+                + ", Datorns karaktär: " + opponent.getClass().getSimpleName()
+                + ", Vinnare: " + winner
+                + ", Antal rundor: " + rounds;
+
+        MatchClient.sendMatchResult(result);
     }
 }
