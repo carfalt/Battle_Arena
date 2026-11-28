@@ -39,9 +39,52 @@ public class Main {
         }
     }
     private static void playMatch(Scanner scanner) {
-        System.out.println("\n<Start>");
-        //Lägga in kod för matchen
+        System.out.println("\n Ange ditt namn: ");
+        String playerName = scanner.nextLine().trim();
+
+        while(playerName.isEmpty()){
+            System.out.println("Namnet får inte vara tomt. Försök igen: ");
+            playerName = scanner.nextLine().trim();
+        }
+        System.out.println("\nVälj din karaktär:");
+        System.out.println("1.Warrior");
+        System.out.println("2.Mage");
+        System.out.println("3.Rouge");
+
+        int choice;
+
+        while (true){
+            System.out.println("Ditt val: ");
+
+            if(!scanner.hasNextInt()){
+                System.out.println("Skriv en siffra mellan 1 och 3.");
+                scanner.nextLine();
+                continue;
+
+            }
+
+            choice= scanner.nextInt();
+            scanner.nextLine();
+            if(choice >= 1 && choice <= 3){
+                break;
+            }
+
+            System.out.println("Ogiltigt val. Försök igen. ");
+        }
+
+        CharacterType selectedType = CharacterType.values()[choice -1];
+
+        Character player = CharacterFactory.createCharacter(selectedType, playerName);
+
+        Character opponent = GameEngine.createRandomOpponent();
+
+        System.out.println("\nDatorn valde: " + opponent.getClass().getSimpleName());
+        GameEngine game = new GameEngine(player, opponent);
+        game.startGame(scanner);
+
     }
+
+
     private static void showHistory(Scanner scanner) {
         System.out.println("\n<Historik>");
         //Lägga in kod för historik

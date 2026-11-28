@@ -47,7 +47,7 @@ public class GameEngine {
 
         int healedHealth = attacker.getCurrentHealth() - attackerHealthBefore;
 
-        System.out.println(attacker.getName() + " använde sin specialFörmåga! ");
+        System.out.println(attacker.getName() + " använde sin specialförmåga!");
 
         if(actualDamage > NO_DAMAGE){
             System.out.println("Skada: " + actualDamage);
@@ -70,7 +70,7 @@ public class GameEngine {
     private void playerTurn(Scanner scanner){
 
         while(true){
-            System.out.println("\n" + player.getName() + "Det är din tur! ");
+            System.out.println("\nDet är din tur " + player.getName() +  "!");
             System.out.println("1. Vanlig attack");
             System.out.println("2. Specialförmåga");
             System.out.print("Välj handling: ");
@@ -98,7 +98,7 @@ public class GameEngine {
     }
 
     private void computerTurn(){
-        System.out.println("\n" + opponent.getName() + "Datorns tur!");
+        System.out.println("\nDatorns tur!");
 
         int choice =random.nextInt(2);
 
@@ -113,7 +113,7 @@ public class GameEngine {
     }
 
     public void startGame(Scanner scanner ){
-        System.out.println("\n MATCHEN ÄR SLUT");
+        System.out.println("\n==== MATCHEN BÖRJAR ====");
         showHealth();
 
         while (player.isAlive() && opponent.isAlive()){
@@ -128,7 +128,7 @@ public class GameEngine {
             }
         }
 
-        System.out.println("\n ==== GAME OVER ====");
+        System.out.println("\n ==== MATCHEN ÄR SLUT ====");
 
         if(player.isAlive()){
             System.out.println(player.getName() + " vinner!");
