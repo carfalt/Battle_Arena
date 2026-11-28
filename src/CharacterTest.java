@@ -49,6 +49,14 @@ public class CharacterTest {
         assertTrue(damage >= 5 && damage <= 15);
         assertEquals(100 - damage, target.getCurrentHealth());
     }
+
+    @Test
+    void setMinDamageShouldRejectInvalidValue(){
+        Character warrior =new Character("Warrior",100,100,15,5);
+
+        assertThrows(IllegalArgumentException.class, () -> {warrior.setMinDamage(20);});
+
+    }
 }
 
 

@@ -80,13 +80,14 @@ public class Character {
     }
 
     public int getMinDamage() {
-        if(minDamage < MIN_DAMAGE || minDamage > maxDamage){
-            throw new IllegalArgumentException("Invalid minimum damage");
-        }
         return minDamage;
     }
 
     public void setMinDamage(int minDamage) {
+        if (minDamage < MIN_DAMAGE || minDamage > maxDamage) {
+            throw new IllegalArgumentException("Invalid minimum damage");
+        }
+
         this.minDamage = minDamage;
     }
 
