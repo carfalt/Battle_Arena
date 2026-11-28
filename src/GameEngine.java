@@ -31,8 +31,8 @@ public class GameEngine {
 
         int actualDamage = healthBefore - target.getCurrentHealth();
 
-        System.out.println(attacker.getName() + " attacked " + target.getName() + " ! ");
-        System.out.println("Damage: " + actualDamage);
+        System.out.println(attacker.getName() + " attackerade " + target.getName() + " ! ");
+        System.out.println("Skada: " + actualDamage);
         showHealth();
 
     }
@@ -47,20 +47,20 @@ public class GameEngine {
 
         int healedHealth = attacker.getCurrentHealth() - attackerHealthBefore;
 
-        System.out.println(attacker.getName() + " used SPECIAL! ");
+        System.out.println(attacker.getName() + " använde sin specialFörmåga! ");
 
         if(actualDamage > NO_DAMAGE){
-            System.out.println("Damage: " + actualDamage);
+            System.out.println("Skada: " + actualDamage);
         }
 
         if(healedHealth > NO_HEALING ){
-            System.out.println("Recovered HP: " + healedHealth);
+            System.out.println("Återställd hälsa: " + healedHealth);
         }
         showHealth();
     }
 
     private void showHealth(){
-        System.out.println("\n--- Current HP ----");
+        System.out.println("\n--- Aktuell hälsa ----");
 
         System.out.println(player.getName() + ": " + player.getCurrentHealth() + "/" + player.getHealth());
 
@@ -70,13 +70,13 @@ public class GameEngine {
     private void playerTurn(Scanner scanner){
 
         while(true){
-            System.out.println("\n" + player.getName() + "´s turn! ");
-            System.out.println("1. ATTACK");
-            System.out.println("2. SPECIAL");
-            System.out.print("Choose your action: ");
+            System.out.println("\n" + player.getName() + "Det är din tur! ");
+            System.out.println("1. Vanlig attack");
+            System.out.println("2. Specialförmåga");
+            System.out.print("Välj handling: ");
 
             if( !scanner.hasNextInt()){
-                System.out.println("Invalid input. please enter 1 or 2.");
+                System.out.println("Ogiltigt val. Välj 1 eller 2.");
                 scanner.nextLine();
                 continue;
             }
@@ -92,13 +92,13 @@ public class GameEngine {
                     performSpecialAbility(player, opponent);
                     return;
                 default:
-                    System.out.println("invalid choice. choose 1 or 2.");
+                    System.out.println("Ogiltigt val. Välj 1 eller 2.");
             }
         }
     }
 
     private void computerTurn(){
-        System.out.println("\n" + opponent.getName() + "s turn!");
+        System.out.println("\n" + opponent.getName() + "Datorns tur!");
 
         int choice =random.nextInt(2);
 
@@ -113,13 +113,13 @@ public class GameEngine {
     }
 
     public void startGame(Scanner scanner ){
-        System.out.println("\n The Battle Begins!");
+        System.out.println("\n MATCHEN ÄR SLUT");
         showHealth();
 
         while (player.isAlive() && opponent.isAlive()){
 
             rounds++;
-            System.out.println("\n =====Round " + rounds + "====");
+            System.out.println("\n =====Runda " + rounds + "====");
 
             playerTurn(scanner);
 
@@ -131,10 +131,10 @@ public class GameEngine {
         System.out.println("\n ==== GAME OVER ====");
 
         if(player.isAlive()){
-            System.out.println(player.getName() + " wins!");
+            System.out.println(player.getName() + " vinner!");
         } else{
-            System.out.println(opponent.getName() + " wins!");
+            System.out.println(opponent.getName() + " vinner!");
         }
-        System.out.println("Rounds played: " + rounds);
+        System.out.println("Antal spelade rundor: " + rounds);
     }
 }
