@@ -57,6 +57,14 @@ public class CharacterTest {
         assertThrows(IllegalArgumentException.class, () -> {warrior.setMinDamage(20);});
 
     }
+    @Test
+    void warriorShieldHalvesIncomingDamage() {
+        Character warrior = new Warrior("TestWarrior");
+        warrior.activateDefense();
+        warrior.takeDamage(20);
+
+        assertEquals(110, warrior.getCurrentHealth());
+    }
 }
 
 

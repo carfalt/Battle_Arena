@@ -41,7 +41,7 @@ public class Main {
         }
     }
     private static void playMatch(Scanner scanner) {
-        System.out.println("\n Ange ditt namn: ");
+        System.out.println("\nAnge ditt namn: ");
         String playerName = scanner.nextLine().trim();
 
         while(playerName.isEmpty()){
