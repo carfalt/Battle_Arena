@@ -4,12 +4,12 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-        System.out.println("<BATTLE ARENA>\n");
+        System.out.println("<BATTLE ARENA>");
 
         MatchServer.startServer();
 
         while (true) {
-            System.out.println("1. Spela en match");
+            System.out.println("\n1. Spela en match");
             System.out.println("2. Match historik");
             System.out.println("3. Avsluta");
             System.out.println("Välj ett alternativ: ");

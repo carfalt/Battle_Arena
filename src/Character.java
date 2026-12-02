@@ -1,8 +1,8 @@
 public class Character {
     private String name;
-    private int health;
+    private final int health;
     private int currentHealth;
-    private int maxDamage;
+    private final int maxDamage;
     private int minDamage;
     private static final int MIN_HEALTH = 0;
     private static final int MIN_DAMAGE = 0;
@@ -45,38 +45,16 @@ public class Character {
         return health;
     }
 
-    public void setHealth(int health) {
-        if(health <= MIN_HEALTH){
-            throw new IllegalArgumentException("Health must be greater than zero");
-        }
-        if (currentHealth > health){
-            throw new IllegalArgumentException("Health cannot be lower than current health");
-        }
-        this.health = health;
-    }
 
     public int getCurrentHealth() {
 
         return currentHealth;
     }
 
-    public void setCurrentHealth(int currentHealth) {
-        if(currentHealth < MIN_HEALTH || currentHealth > health){
-            throw new IllegalArgumentException("Invalid current health");
-        }
-        this.currentHealth = currentHealth;
-    }
 
     public int getMaxDamage() {
 
         return maxDamage;
-    }
-
-    public void setMaxDamage(int maxDamage) {
-        if(maxDamage < minDamage){
-            throw new IllegalArgumentException("Max damage cannot be lower than min damage.");
-        }
-        this.maxDamage = maxDamage;
     }
 
     public int getMinDamage() {
