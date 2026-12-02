@@ -8,8 +8,8 @@ public class CharacterFactory {
             case MAGE:
                 return new Mage(name);
 
-            case ROUGE:
-                return new Rouge(name);
+            case ROGUE:
+                return new Rogue(name);
 
             default:
                 throw new IllegalArgumentException("Invalid character type");

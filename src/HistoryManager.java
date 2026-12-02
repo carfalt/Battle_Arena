@@ -8,7 +8,7 @@ import java.util.List;
 public class HistoryManager {
     private static final Path HISTORY_FILE = Path.of("history.txt");
 
-    public static void saveHistory(String resultLine){
+    public static synchronized void saveHistory(String resultLine){
         try {
             Files.writeString(
                     HISTORY_FILE,

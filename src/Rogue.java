@@ -1,6 +1,6 @@
-public class Rouge extends Character implements SpecialAbility{
+public class Rogue extends Character implements SpecialAbility{
 
-    public Rouge(String name){
+    public Rogue(String name){
         super(name, 100,100,16,6);
     }
 

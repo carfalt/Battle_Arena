@@ -23,7 +23,7 @@ public class Main {
                         playMatch(scanner);
                         break;
                     case 2:
-                        showHistory(scanner);
+                        showHistory();
                         break;
                     case 3:
                         System.out.println("Avslutar Battle Arena.");
@@ -51,7 +51,7 @@ public class Main {
         System.out.println("\nVälj din karaktär:");
         System.out.println("1.Warrior");
         System.out.println("2.Mage");
-        System.out.println("3.Rouge");
+        System.out.println("3.Rogue");
 
         int choice;
 
@@ -87,7 +87,7 @@ public class Main {
     }
 
 
-    private static void showHistory(Scanner scanner) {
+    private static void showHistory() {
         System.out.println("\n==== Matchhistorik ====");
 
         try{
